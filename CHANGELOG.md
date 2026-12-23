@@ -2,6 +2,10 @@
 
 Each release is a heading with its tag. The release workflow uses the words under it as the release's notes.
 
+## v1.0.1
+
+- `spacesheep.yaml` names the skill's explainer space, which opens on its Spacesheep page. The skill itself is unchanged.
+
 ## v1.0.0
 
 - The first release: `build.py` (checkpoint + groups file → static 3D site), `init_groups.py` (a drafted groups
