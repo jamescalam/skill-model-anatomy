@@ -2,6 +2,13 @@
 
 Each release is a heading with its tag. The release workflow uses the words under it as the release's notes.
 
+## v1.0.2
+
+- **Security:** `?scene=` and `?values=` only load files from the page's own folder. Before, a crafted link could make a
+  built page load a file from another site and show its text as HTML. Rebuild pages that are already hosted.
+- `SKILL.md` lists every host the skill contacts, what is sent there and whose sign-in it uses.
+- Step 6 says that the example input is saved in the page, so it should never be private text.
+
 ## v1.0.1
 
 - `spacesheep.yaml` names the skill's explainer space, which opens on its Spacesheep page. The skill itself is unchanged.

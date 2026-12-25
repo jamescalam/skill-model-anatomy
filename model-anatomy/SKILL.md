@@ -31,6 +31,19 @@ python3 <this skill's folder>/assets/init_groups.py ckpt groups.yaml --name "Mod
 - `CHECKPOINT` is that folder, or one `.safetensors`, `.bin`, `.pt`, `.pth` or `.ckpt` file. `init_groups.py`
   prints the groups it found.
 
+## What it reaches, and as whom
+
+Spacesheep's skill format can't declare hosts or access yet, so `spacesheep.yaml` names none. This is all of it:
+
+| Where | When | What goes there |
+|---|---|---|
+| huggingface.co | downloading a checkpoint, and step 6 when MODEL is an id | the model's name, and the person's saved Hugging Face token if they have signed in (gated models need it). `HF_HUB_DISABLE_IMPLICIT_TOKEN=1` leaves it out |
+| pypi.org (astral.sh for uv, download.pytorch.org for some torch builds) | installing the Python packages | nothing of the person's |
+| registry.npmjs.org and Spacesheep | only if they host on Spacesheep (step 7) | the built `site/` folder, as the person, private until they share it |
+| the space's own `api/ws` | only in the shared view (step 8) | how each viewer turns, zooms and taps the model, with their Spacesheep name or handle, to the others who have it open |
+
+The built page loads nothing from any other host.
+
 ## What to do
 
 1. **Get the checkpoint, not the code.** Only the weights file's header and a sample of each tensor are read, memory-mapped:
@@ -55,6 +68,8 @@ python3 <this skill's folder>/assets/init_groups.py ckpt groups.yaml --name "Mod
 6. **Optional, real values:** `python3 <this skill's folder>/assets/capture_values.py MODEL site/values.json "an example input" --scene site/scene.json`
    runs one input through the model (transformers + torch) and shows each stage's output beside it. Rebuild with it as
    the fourth argument to keep it on rebuilds.
+   **The input's words and its outputs are saved in the page,** and anyone who can open it can read them: use a made-up
+   example, never someone's private text.
 7. **Host and embed** ([references/hosting.md](references/hosting.md), [references/embedding.md](references/embedding.md)):
    any static host works; on Spacesheep, `npx -y spacesheep@latest deploy site --title "…"`.
 8. **Optional, shared view:** `python3 <this skill's folder>/assets/bundle_shared.py site shared/` makes a version where whoever turns,
@@ -74,7 +89,7 @@ python3 <this skill's folder>/assets/init_groups.py ckpt groups.yaml --name "Mod
 - **Real sizes only.** Don't rescale one part to look better. A table longer than 80 units is drawn shortened and its
   label says the true size: that is the only exception.
 - **The reader's words.** Group and stage names a non-specialist understands; code names stay in the hover card.
-- **Nothing private in the page:** no weights files, keys, or local paths. The atlas is a sampled, 8-bit picture.
+- **Nothing private in the page:** no weights files, keys, local paths or private example text. The atlas is a sampled, 8-bit picture.
 - **Big models:** if the textures don't fit one 4096-pixel atlas, the build halves them and says so. For a very
   large model, set `texture: 64` and `scale: 256` in the groups file.
 - **Report what you checked:** the build's counts, the browser widths you looked at, and what you didn't check.
