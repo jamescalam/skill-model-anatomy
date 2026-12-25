@@ -20,7 +20,7 @@ frame scrolls into view and stops drawing when it leaves.
 | `cam=x,y,z,tx,ty,tz` | opens at that camera place and target (link to a view) |
 | `colour=weights` | opens coloured by weight sign and size instead of by part |
 | `unused=show` | shows groups marked `unused` (hidden unless this is set; the reader can toggle them) |
-| `scene=<path>` / `values=<path>` | another scene.json or values.json |
+| `scene=<path>` / `values=<path>` | another scene.json or values.json, in the page's own folder or below it |
 | `selftest` / `perf` | the page's own interaction checks / frame timings, for testing |
 
 A parent page can switch the theme without reloading:

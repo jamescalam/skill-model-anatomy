@@ -725,10 +725,12 @@ function build(data) {
   if (tr) { const mi = data.modules.findIndex((m) => m.name.includes(tr)); if (mi >= 0) { pinned = mi; refresh(); } }
   updateDetail(); request();
 }
-const loadValues = fetch(q.get("values") || "values.json").then((r) => (r.ok ? r.json() : null)).catch(() => null);
+// ?scene= and ?values= name a file in this page's folder: a link to one elsewhere would put its words in this page as HTML.
+const own = (k, file) => { const u = new URL(q.get(k) || file, location.href).href; return u.startsWith(new URL(".", location.href).href) ? u : file; };
+const loadValues = fetch(own("values", "values.json")).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 loadValues.then((v) => { values = v; if (values && model) { showValuesNote(); refresh(); } });
 function start() {
-  fetch(q.get("scene") || "scene.json").then((r) => r.json()).then(build).catch((e) => { $("status").textContent = "Couldn't load the model: " + e.message; });
+  fetch(own("scene", "scene.json")).then((r) => r.json()).then(build).catch((e) => { $("status").textContent = "Couldn't load the model: " + e.message; });
 }
 if (q.has("embed") && "IntersectionObserver" in window) {   // in an article: load when the frame scrolls into view, pause when it leaves
   let started = false;

@@ -40,7 +40,7 @@ Spacesheep's skill format can't declare hosts or access yet, so `spacesheep.yaml
 | huggingface.co | downloading a checkpoint, and step 6 when MODEL is an id | the model's name, and the person's saved Hugging Face token if they have signed in (gated models need it). `HF_HUB_DISABLE_IMPLICIT_TOKEN=1` leaves it out |
 | pypi.org (astral.sh for uv, download.pytorch.org for some torch builds) | installing the Python packages | nothing of the person's |
 | registry.npmjs.org and Spacesheep | only if they host on Spacesheep (step 7) | the built `site/` folder, as the person, private until they share it |
-| the space's own `api/ws` | only in the shared view (step 8) | how each viewer turns, zooms and taps the model, to the others who have it open |
+| the space's own `api/ws` | only in the shared view (step 8) | how each viewer turns, zooms and taps the model, with their Spacesheep name or handle, to the others who have it open |
 
 The built page loads nothing from any other host.
 
